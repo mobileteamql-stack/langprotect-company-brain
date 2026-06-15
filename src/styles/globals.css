@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── Base ── */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #040B14;
+  color: #F0F9FF;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: #2DD4BF33;
+  color: #2DD4BF;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #040B14; }
+::-webkit-scrollbar-thumb { background: #0D2740; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2DD4BF44; }
+
+/* ── Utility ── */
+@layer utilities {
+  .text-gradient-teal {
+    background: linear-gradient(135deg, #2DD4BF, #67E8F9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-amber {
+    background: linear-gradient(135deg, #F59E0B, #FCD34D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow-teal {
+    border-color: #2DD4BF44;
+    box-shadow: 0 0 0 1px #2DD4BF22, inset 0 0 20px #2DD4BF08;
+  }
+
+  .card-surface {
+    background: linear-gradient(135deg, #071A2B, #0D2740);
+    border: 1px solid #2DD4BF22;
+  }
+
+  .shield-glow {
+    filter: drop-shadow(0 0 12px #2DD4BF66);
+  }
+}
+
+/* ── Scan-line animation for threat cards ── */
+.scan-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #2DD4BF18 50%,
+    transparent 100%
+  );
+  animation: scan 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Focus rings ── */
+:focus-visible {
+  outline: 2px solid #2DD4BF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
